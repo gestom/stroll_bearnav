@@ -1,0 +1,18 @@
+<launch>
+  <!-- REPEAT phase: simulated robot at an offset start + upstream odometry_monitor,
+       feature_extraction, map_preprocessor, navigator -->
+  <arg name="folder" default="/tmp/maps"/>
+  <arg name="x0" default="-2.0"/> <arg name="y0" default="-2.5"/> <arg name="th0" default="0.17"/>
+  <arg name="ang_gain_err" default="0.03"/>
+  <arg name="ang_bias" default="0.01"/>
+  <node pkg="stroll_bearnav" type="sim_robot.py" name="sim_robot" output="log">
+    <param name="x0" value="$(arg x0)"/> <param name="y0" value="$(arg y0)"/> <param name="th0" value="$(arg th0)"/>
+    <param name="ang_gain_err" value="$(arg ang_gain_err)"/> <param name="ang_bias" value="$(arg ang_bias)"/>
+  </node>
+  <node pkg="stroll_bearnav" type="odometry_monitor_node" name="odometry_monitor" output="log"/>
+  <node pkg="stroll_bearnav" type="feature_extraction_node" name="feature_extraction" output="log"/>
+  <node pkg="stroll_bearnav" type="map_preprocessor_node" name="map_preprocessor" output="log">
+    <param name="folder" value="$(arg folder)"/>
+  </node>
+  <node pkg="stroll_bearnav" type="navigator_node" name="navigator" output="log"/>
+</launch>

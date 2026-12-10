@@ -1,0 +1,17 @@
+<launch>
+  <!-- TEACH phase: simulated robot + upstream odometry_monitor, feature_extraction, mapper -->
+  <arg name="folder" default="/tmp/maps"/>
+  <arg name="ang_gain_err" default="0.0"/>
+  <arg name="ang_bias" default="0.0"/>
+  <node pkg="stroll_bearnav" type="sim_robot.py" name="sim_robot" output="log">
+    <param name="x0" value="-2.0"/> <param name="y0" value="-3.5"/> <param name="th0" value="0.0"/>
+    <param name="ang_gain_err" value="$(arg ang_gain_err)"/> <param name="ang_bias" value="$(arg ang_bias)"/>
+  </node>
+  <node pkg="stroll_bearnav" type="odometry_monitor_node" name="odometry_monitor" output="log"/>
+  <node pkg="stroll_bearnav" type="feature_extraction_node" name="feature_extraction" output="log"/>
+  <node pkg="stroll_bearnav" type="mapper_node" name="mapper" output="log">
+    <param name="folder" value="$(arg folder)"/>
+    <param name="angularSpeed" value="1.3333"/>
+    <param name="forwardSpeed" value="0.5"/>
+  </node>
+</launch>
